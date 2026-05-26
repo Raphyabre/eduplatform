@@ -1,0 +1,23 @@
+# Dépendances Node
+server/node_modules/
+node_modules/
+
+# Environnement local
+.env
+
+# Fichiers de log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers temporaires SQLite (Mode WAL)
+server/database.sqlite-wal
+server/database.sqlite-shm
+
+# Archives (Ne pas envoyer les .zip sur Github)
+*.zip
+*.tar.gz
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db

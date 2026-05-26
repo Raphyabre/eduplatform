@@ -1,0 +1,291 @@
+/* ============================================================
+   EduPlatform — Layout Styles V2 — Ultra-Professional
+   css/layout.css
+   ============================================================ */
+
+/* ----- App Layout ----- */
+.app-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, var(--bg-1) 0%, rgba(8,14,28,0.98) 100%);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,207,255,0.15), transparent 40%, transparent 60%, rgba(168,85,247,0.1));
+    pointer-events: none;
+}
+
+.sidebar-brand {
+    padding: 24px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+.sidebar-brand::before {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,207,255,0.2), transparent);
+}
+
+.sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+    overflow-y: auto;
+}
+.sidebar-nav::-webkit-scrollbar { width: 0; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 3px;
+    color: var(--t2);
+    font-weight: 400;
+    font-size: 13.5px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--t1);
+}
+.nav-item-active {
+    font-weight: 600;
+}
+.nav-item-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    border-radius: 0 4px 4px 0;
+    background: currentColor;
+}
+.nav-item-icon {
+    font-size: 17px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.nav-item-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+    padding: 18px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 6px 6px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 14px;
+    position: relative;
+}
+.sidebar-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    pointer-events: none;
+}
+
+/* ----- Main Content ----- */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg-0);
+    position: relative;
+}
+
+/* ----- Page Container ----- */
+.page {
+    padding: 36px;
+    max-width: 1200px;
+    animation: fadeIn 0.35s ease-out;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+/* ----- Stats Grid ----- */
+.stats-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+.stats-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.stats-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* ----- Courses Grid ----- */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.courses-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* ----- Two Column Layout ----- */
+.two-col {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+}
+.two-col-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ----- Top Navigation (static pages) ----- */
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 12, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+.top-nav::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,207,255,0.15), transparent);
+}
+.top-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--t1);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.top-nav-brand:hover { opacity: 0.85; }
+.top-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.top-nav-link {
+    color: var(--t2);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+.top-nav-link:hover {
+    color: var(--t1);
+    background: rgba(255,255,255,0.04);
+}
+
+/* ========================== RESPONSIVE ========================== */
+@media (max-width: 1200px) {
+    .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 992px) {
+    .sidebar { width: 220px; }
+    .two-col, .two-col-equal { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        height: 100vh;
+        left: 0;
+        top: 0;
+        width: 280px;
+        box-shadow: 8px 0 32px rgba(0, 0, 0, 0.6);
+    }
+    .sidebar.open { display: flex; }
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999;
+        backdrop-filter: blur(4px);
+    }
+    .sidebar-overlay.open { display: block; }
+    .mobile-header { display: flex !important; }
+    .stats-grid-4, .stats-grid-3 { grid-template-columns: 1fr; }
+    .courses-grid, .courses-grid-2 { grid-template-columns: 1fr; }
+    .page { padding: 20px; }
+    .schedule-grid { grid-template-columns: 1fr !important; }
+    .top-nav { padding: 0 20px; height: 56px; }
+    .top-nav-links { gap: 4px; }
+}
+@media (max-width: 480px) {
+    .page { padding: 16px; }
+}
+
+.mobile-header {
+    display: none;
+    padding: 14px 20px;
+    background: var(--bg-1);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+}
+.mobile-menu-btn {
+    background: none;
+    border: none;
+    color: var(--t1);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+}
